@@ -1,0 +1,14 @@
+name = "RobinVulcainLite"
+version = "0.1.0"
+defaultTargets = ["CoreBridge"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.14.0"
+
+[[lean_lib]]
+name = "CoreBridge"
+
+[[lean_lib]]
+name = "GeneratedCert"
