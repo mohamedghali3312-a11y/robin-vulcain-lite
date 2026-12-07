@@ -1,0 +1,20 @@
+name: Verify Minimalist C99 & Lean 4 Pipeline
+on:
+  push:
+    branches: [ main ]
+jobs:
+  verify-lite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+      - name: Run C99 self-certifier & verify in Lean 4
+        run: |
+          mkdir -p bin
+          gcc -O3 -std=c99 -frounding-math -Wall -Wextra -Werror fast_certifier.c -lm -o bin/fast_certifier
+          ./bin/fast_certifier
+          lake update
+          lake exe cache get
+          lake build GeneratedCert
