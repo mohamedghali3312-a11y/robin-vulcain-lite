@@ -7,11 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
-        with:
-          auto-config: false
-      - name: Run C99 self-certifier & verify in Lean 4
+      - name: Install Lean 4 (elan) & build certificate
         run: |
+          curl https://githubusercontent.com -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p bin
           gcc -O3 -std=c99 -frounding-math -Wall -Wextra -Werror fast_certifier.c -lm -o bin/fast_certifier
           ./bin/fast_certifier
