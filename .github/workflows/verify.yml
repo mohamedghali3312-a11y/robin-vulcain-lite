@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Lean 4 (elan) & build certificate
         run: |
-          curl -sSfL https://githubusercontent.com | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          wget -qO- https://githubusercontent.com | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p bin
           gcc -O3 -std=c99 -frounding-math -Wall -Wextra -Werror fast_certifier.c -lm -o bin/fast_certifier
