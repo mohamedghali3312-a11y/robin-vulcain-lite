@@ -7,9 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Lean 4 (elan) & build certificate
+      - name: Install Lean 4 & build certificate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          wget -qO- https://githubusercontent.com | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          gh release download -R leanprover/elan -p "*x86_64-unknown-linux-gnu.tar.gz"
+          tar -xzf elan-x86_64-unknown-linux-gnu.tar.gz
+          ./elan-init -y --default-toolchain leanprover/lean4:v4.14.0
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p bin
           gcc -O3 -std=c99 -frounding-math -Wall -Wextra -Werror fast_certifier.c -lm -o bin/fast_certifier
