@@ -13,8 +13,6 @@
 #include <math.h>
 #include <fenv.h>
 
-#pragma STDC FENV_ACCESS ON
-
 /* 1. Briques VULCAIN : Arithmetique de Montgomery 64 bits & NTT sans division */
 static uint64_t pow_mod_u64(uint64_t base, uint64_t exp, uint64_t mod) {
     uint64_t res = 1ULL;
@@ -109,14 +107,12 @@ int main(void) {
         fprintf(f, "def deltaUpper_%d : Rat := (%lld : Rat) / 1000000000000\n", i, num_vals[i]);
     }
     fprintf(f, "\ntheorem all_5_scales_certified :\n");
-    fprintf(f, "    RobinIntervalCertified deltaUpper_0 deltaUpper_1 ∧\n");
-    fprintf(f, "    RobinIntervalCertified deltaUpper_1 deltaUpper_2 ∧\n");
-    fprintf(f, "    RobinIntervalCertified deltaUpper_2 deltaUpper_3 ∧\n");
-    fprintf(f, "    RobinIntervalCertified deltaUpper_3 deltaUpper_4 := by\n");
-    fprintf(f, "  refine ⟨?_, ?_, ?_, ?_⟩ <;> {\n");
-    fprintf(f, "    unfold RobinIntervalCertified deltaUpper_0 deltaUpper_1 deltaUpper_2 deltaUpper_3 deltaUpper_4\n");
-    fprintf(f, "    norm_num\n");
-    fprintf(f, "  }\n\n");
+    fprintf(f, "    And (RobinIntervalCertified deltaUpper_0 deltaUpper_1)\n");
+    fprintf(f, "    (And (RobinIntervalCertified deltaUpper_1 deltaUpper_2)\n");
+    fprintf(f, "    (And (RobinIntervalCertified deltaUpper_2 deltaUpper_3)\n");
+    fprintf(f, "    (RobinIntervalCertified deltaUpper_3 deltaUpper_4))) := by\n");
+    fprintf(f, "  unfold RobinIntervalCertified deltaUpper_0 deltaUpper_1 deltaUpper_2 deltaUpper_3 deltaUpper_4\n");
+    fprintf(f, "  norm_num\n\n");
     fprintf(f, "#print axioms all_5_scales_certified\n");
     fprintf(f, "end RobinVulcainLite\n");
     fclose(f);
